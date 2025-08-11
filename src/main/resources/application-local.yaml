@@ -1,0 +1,29 @@
+server:
+  servlet:
+    context-path: /api/v1
+  port: 8090
+
+spring:
+  jpa:
+    hibernate:
+      show-sql: false
+      ddl-auto: update
+  datasource:
+    url: jdbc:mysql://localhost:3306/tfm
+    username: tfm
+    password: tfm-admin
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  liquibase:
+    enabled: false
+
+logging:
+  level:
+    org.springframework: ERROR
+    liquibase: DEBUG
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui/index.html
+    url: http://localhost:8090/api/v1/api-docs

@@ -1,0 +1,37 @@
+# azure-pipelines.yml
+ 
+pool:
+  vmImage: ubuntu-latest
+ 
+stages:
+- checkout  # Stage 1: Fetch code from Git repository
+- build     # Stage 2: Build the Java application
+- docker    # Stage 3: Build and push Docker image
+ 
+jobs:
+- job: Build_and_Deploy  # Defines a job within the pipeline stages
+ 
+  steps:
+  - stage: checkout
+    displayName: Checkout Code  # Friendly name for better readability
+    script: git checkout .  # Command to fetch code from the Git repository
+ 
+  - stage: build
+    displayName: Build Java Application
+    script:
+      # Replace with your specific build command (e.g., mvn clean install or gradle build)
+      mvn clean install
+ 
+  - stage: docker
+    displayName: Build and Push Docker Image
+    script: |
+      docker login --username $(ACR_USERNAME) --password $(ACR_PASSWORD) $acrLoginServer
+      docker build -t $acrName:$imageTag .
+      # Push the image to your ACR registry
+      docker push $acrName:$imageTag
+ 
+  # Environment variables can be defined outside the jobs section for reusability
+  variables:
+    acrLoginServer: $(ACR_REGISTRY_URL).azurecr.io  # Login server address for ACR
+    acrName: $(myacr).azurecr.io                   # Replace with your ACR name
+    imageTag: $(Build.BuildNumber)  

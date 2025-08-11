@@ -1,0 +1,25 @@
+version: '3.9'
+services:
+  mysql-tfm:
+    container_name: mysql-tfm
+    image: mysql
+    ports:
+      - "3306:3306"
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=tfm-admin
+      - MYSQL_PASSWORD=tfm-admin
+      - MYSQL_USER=tfm
+      - MYSQL_DATABASE=tfm
+    volumes:
+      - ./mysqlDB:/var/lib/meinsql/data
+  phpmyadmin-tfm:
+    image: phpmyadmin/phpmyadmin
+    container_name: pma-tfm
+    depends_on:
+      - mysql-tfm
+    environment:
+      PMA_HOST: mysql-tfm
+    restart: always
+    ports:
+      - "8085:80"
